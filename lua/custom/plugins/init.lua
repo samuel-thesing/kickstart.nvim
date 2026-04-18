@@ -5,4 +5,37 @@
 
 ---@module 'lazy'
 ---@type LazySpec
-return {}
+return {
+    {
+        "mfussenegger/nvim-dap",
+    },
+    {
+        "rcarriga/nvim-dap-ui",
+        dependencies = { "mfussenegger/nvim-dap" },
+    },
+    {
+        "akinsho/toggleterm.nvim",
+        version = "*",
+        config = true,
+    },
+    {
+        "Civitasv/cmake-tools.nvim",
+        config = function()
+            local osys = require("cmake-tools.osys")
+            require("cmake-tools").setup({
+                cmake_build_directory = function()
+                    if osys.iswin32 then
+                        return "cmake-build\\${variant:buildyType}"
+                    end
+                    return "cmake-build/${variant:buildType}"
+                end,
+                cmake_executor = {
+                    name = "toggleterm",
+                },
+                cmake_runner = {
+                    name = "toggleterm",
+                },
+            })
+        end,
+    },
+}
